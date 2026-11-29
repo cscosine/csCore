@@ -280,10 +280,16 @@ Candidates for csCore because more than one library needs them:
 
 ## 7. Fixes independent of any decision
 
-- `REQUIRE_NO_ASSERT`: restore the failure handler with RAII (§3.5).
-- Wrong assert messages in `RotationMatrix_impl.hpp` and `IsometryMatrix_impl.hpp` (§3.4).
-- Generated asserts: report the real level name in messages (§3.1-4).
-- `math`: header-only, typed constants, drop the `_USE_MATH_DEFINES` workaround (§3.3).
+- **Fixed (0.1.2)**: `REQUIRE_NO_ASSERT`: restore the failure handler with RAII (§3.5).
+- **Fixed (0.1.2)**: Wrong assert messages in `RotationMatrix_impl.hpp` and `IsometryMatrix_impl.hpp` (§3.4). Also:
+  the checks read their input once, reject a non-finite translation, drop the redundant `Rᵀ·R`; an instantiation
+  check under strict warnings (the installed-header check instantiates no template: two `-Wfloat-equal` were hidden).
+- **Fixed (0.1.2)**: Generated asserts: report the real level name in messages (§3.1-4); a test of it. The rest of
+  the generator (single- and multi-config, option overrides) is still untested.
+- **Fixed (0.1.2)**: `math`: header-only, `pi_v<T>`, no `_USE_MATH_DEFINES` (§3.3). `angleDistance` is
+  `wrapToPi(target − reference)`: the rotation form lost up to 1/|d| ε by cancellation (7.5e7 ε in double at
+  d = 1e-8); `wrapToPi` returns its input when |x| < π; tests against exact values. csLie's `Constants<S>::pi` not
+  unified yet.
 - README: describe components, the assert levels and the Paranoid configuration
   (today it only holds a clang-tidy TODO).
 - Add tests for the assert generator.

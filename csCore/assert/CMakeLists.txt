@@ -23,3 +23,5 @@ cs_install_target(assert COMPONENT assert)
 
 # compile each single header in standalone, ensures includes are self contained
 cs_target_check_installed_headers(assert COMPILE_PROFILES cscmake_strict_warnings)
+
+add_subdirectory(tests)

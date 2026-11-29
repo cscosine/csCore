@@ -11,31 +11,24 @@ namespace eigenUtils {
 namespace _private {
 template <Eigen::Index size, class Derived>
 bool isValidIsometryMatrix(Eigen::MatrixBase<Derived> const &transf, typename Derived::Scalar precision) {
-  CSCORE_ASSERT_DEBUG(precision >= static_cast<typename Derived::Scalar>(0.0), "precision needs to be non negative");
+  using S = typename Derived::Scalar;
 
-  bool const validRot = _private::isValidRotationMatrix<size>(transf.template topLeftCorner<size, size>(), precision);
+  CSCORE_ASSERT_DEBUG(precision >= S(0), "precision needs to be non negative");
 
-  if (!validRot) {
+  Eigen::Matrix<S, size + 1, size + 1> const t = transf; // read once: an expression input is evaluated a single time
+
+  if (!_private::isValidRotationMatrix<size>(t.template topLeftCorner<size, size>(), precision)) {
     return false;
   }
 
-  // check last row below rotation part is all zeros
-  for (Eigen::Index i = 0; i < size; i++) {
-    // note: use equal on float, this elements should be exact and not
-    // approximated
-    if (transf(size, i) != 0) {
-      return false;
-    }
-  }
-
-  // check bottom right element is 1
-  if (transf(size, size) != 1) {
-    // note: use equal on float, this elements should be exact and not
-    // approximated
+  if (!t.template topRightCorner<size, 1>().allFinite()) {
     return false;
   }
 
-  return true;
+  // the last row exactly [0 ... 0 1]: these values are set, not computed (a NaN fails)
+  Eigen::Matrix<S, 1, size + 1> lastRow{Eigen::Matrix<S, 1, size + 1>::Zero()};
+  lastRow(size) = S(1);
+  return t.template bottomRows<1>() == lastRow;
 }
 
 } // namespace _private
@@ -44,7 +37,7 @@ template <class Derived>
 bool isValidIsometryMatrix2D(Eigen::MatrixBase<Derived> const &transf, typename Derived::Scalar precision) {
   CSCORE_ASSERT_DEBUG(
       csCore::eigenUtils::isSameSizeStaticOrDynamic(transf, (Eigen::Matrix<typename Derived::Scalar, 3, 3>())),
-      "transf required to be 4x4");
+      "transf required to be 3x3");
 
   return _private::isValidIsometryMatrix<2>(transf, precision);
 }

@@ -73,11 +73,11 @@ TEST_CASE("Isometry Matrix 3D", "[eigenUtils]") {
   REQUIRE(isValidIsometryMatrix3D(rI));
 
   // perturb last row
-  rI(2, 0) = 0.005;
+  rI(3, 0) = 0.005;
   REQUIRE(!isValidIsometryMatrix3D(rI));
 
   // back to good values
-  rI(2, 0) = 0;
+  rI(3, 0) = 0;
   REQUIRE(isValidIsometryMatrix3D(rI));
 
   // perturb bottom right element

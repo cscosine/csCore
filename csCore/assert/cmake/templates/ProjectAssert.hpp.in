@@ -83,35 +83,35 @@ namespace @cs_assert_namespace@ {
 
 }
 
-// define project assert macros
+// define project assert macros: a failure names the macro, so its level
 
 #ifdef @cs_assert_project_name@_ASSERT_RELEASE_ENABLED
-    #define @cs_assert_project_name@_ASSERT_RELEASE(expr, ...) LIBASSERT_INVOKE(expr, "DEBUG_ASSERT", debug_assertion, , __VA_ARGS__)
+    #define @cs_assert_project_name@_ASSERT_RELEASE(expr, ...) LIBASSERT_INVOKE(expr, "@cs_assert_project_name@_ASSERT_RELEASE", debug_assertion, , __VA_ARGS__)
 #else
     #define @cs_assert_project_name@_ASSERT_RELEASE(expr, ...) (void)0
 #endif
 
 #ifdef @cs_assert_project_name@_ASSERT_RELWITHDEBINFO_ENABLED
-    #define @cs_assert_project_name@_ASSERT_RELWITHDEBINFO(expr, ...) LIBASSERT_INVOKE(expr, "DEBUG_ASSERT", debug_assertion, , __VA_ARGS__)
+    #define @cs_assert_project_name@_ASSERT_RELWITHDEBINFO(expr, ...) LIBASSERT_INVOKE(expr, "@cs_assert_project_name@_ASSERT_RELWITHDEBINFO", debug_assertion, , __VA_ARGS__)
 #else
     #define @cs_assert_project_name@_ASSERT_RELWITHDEBINFO(expr, ...) (void)0
 #endif
 
 #ifdef @cs_assert_project_name@_ASSERT_DEBUG_ENABLED
-    #define @cs_assert_project_name@_ASSERT_DEBUG(expr, ...) LIBASSERT_INVOKE(expr, "DEBUG_ASSERT", debug_assertion, , __VA_ARGS__)
+    #define @cs_assert_project_name@_ASSERT_DEBUG(expr, ...) LIBASSERT_INVOKE(expr, "@cs_assert_project_name@_ASSERT_DEBUG", debug_assertion, , __VA_ARGS__)
 #else
     #define @cs_assert_project_name@_ASSERT_DEBUG(expr, ...) (void)0
 #endif
 
 #ifdef @cs_assert_project_name@_ASSERT_PARANOID_ENABLED
-    #define @cs_assert_project_name@_ASSERT_PARANOID(expr, ...) LIBASSERT_INVOKE(expr, "DEBUG_ASSERT", debug_assertion, , __VA_ARGS__)
+    #define @cs_assert_project_name@_ASSERT_PARANOID(expr, ...) LIBASSERT_INVOKE(expr, "@cs_assert_project_name@_ASSERT_PARANOID", debug_assertion, , __VA_ARGS__)
 #else
     #define @cs_assert_project_name@_ASSERT_PARANOID(expr, ...) (void)0
 #endif
 
 
 #ifdef @cs_assert_project_name@_ASSERT_SAFE_MATH_ENABLED
-    #define @cs_assert_project_name@_ASSERT_SAFE_MATH(expr, ...) LIBASSERT_INVOKE(expr, "DEBUG_ASSERT", debug_assertion, , __VA_ARGS__)
+    #define @cs_assert_project_name@_ASSERT_SAFE_MATH(expr, ...) LIBASSERT_INVOKE(expr, "@cs_assert_project_name@_ASSERT_SAFE_MATH", debug_assertion, , __VA_ARGS__)
 #else
     #define @cs_assert_project_name@_ASSERT_SAFE_MATH(expr, ...) (void)0
 #endif
