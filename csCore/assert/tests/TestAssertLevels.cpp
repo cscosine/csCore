@@ -1,16 +1,17 @@
 #include <csCore/csCoreAssert.hpp>
 #include <csCore/testUtils/AssertCatch2.hpp>
-#include <string_view>
+#include <string>
 
 namespace {
 
-/// @brief the macro name a failing assertion reports
-template <class F> std::string_view failingMacroName(F const &assertFalse) {
+/// @brief the macro name a failing assertion reports (a std::string: the Catch2 of third_party_base_libs may be
+/// built without std::string_view support)
+template <class F> std::string failingMacroName(F const &assertFalse) {
   ::csCore::testUtils::_private::FailureHandlerGuard const guard{&::csCore::testUtils::_private::throwAssertion};
   try {
     assertFalse();
   } catch (::libassert::assertion_info const &info) {
-    return info.macro_name;
+    return std::string(info.macro_name);
   }
   return {};
 }
