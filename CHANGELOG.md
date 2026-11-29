@@ -4,6 +4,9 @@ The changes of each csCore release that matter to the code using it. csCore is r
 
 ## v0.1.2 (unreleased)
 
+- **Changed: built with csCMake 1.2.0's strict checks** (`cscmake_checks_strict`: every warning an error), the tests
+  with the standard ones. The size checks of `isSameSizeStaticOrDynamic` are plain `static_assert`s (Clang's
+  `-Wextra-semi-stmt` on the `;` after Eigen's assert macro).
 - **Fixed: `angleDistance` accuracy.** It is now `wrapToPi(target - reference)`: exact for close angles (the difference
   of two close numbers is exact). Before, it rotated one angle by the other (5 trigonometric calls) and lost up to
   1 / |target - reference| epsilon: 7.5e7 epsilon in double at a distance of 1e-8 rad, 7.5e3 in float at 1e-4.

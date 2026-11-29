@@ -13,4 +13,4 @@ cs_target_link_libraries(formatEigen INTERFACE csCore::csCore csCore::format fmt
 cs_install_target(formatEigen COMPONENT formatEigen)
 
 # compile each single header in standalone, ensures includes are self contained
-cs_target_check_installed_headers(formatEigen COMPILE_PROFILES cscmake_strict_warnings)
+cs_target_check_installed_headers(formatEigen)

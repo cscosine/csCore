@@ -2,11 +2,11 @@
 #include <csCore/language/Expected.hpp>
 
 struct no_throw {
-  no_throw(std::string i) : i(i) {}
+  no_throw(std::string value) : i(value) {}
   std::string i;
 };
 struct canthrow_move {
-  canthrow_move(std::string i) : i(i) {}
+  canthrow_move(std::string value) : i(value) {}
   canthrow_move(canthrow_move const &) = default;
   canthrow_move(canthrow_move &&other) noexcept(false) : i(other.i) {}
   canthrow_move &operator=(canthrow_move &&) = default;
@@ -17,7 +17,7 @@ bool should_throw = false;
 
 #ifdef TL_EXPECTED_EXCEPTIONS_ENABLED
 struct willthrow_move {
-  willthrow_move(std::string i) : i(i) {}
+  willthrow_move(std::string value) : i(value) {}
   willthrow_move(willthrow_move const &) = default;
   willthrow_move(willthrow_move &&other) : i(other.i) {
     if (should_throw)

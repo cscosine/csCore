@@ -89,7 +89,7 @@ void errorhandling(std::string) {}
 
 TEST_CASE("Issue 34", "[issues.34]") {
   csCore::language::expected<int, std::string> result = voidWork().and_then(work2);
-  (void)result.map_error([&](std::string result) { errorhandling(result); });
+  (void)result.map_error([&](std::string error) { errorhandling(error); });
 }
 
 struct non_copyable {
@@ -155,8 +155,8 @@ TEST_CASE("Issue 89", "[issues.89]") {
 struct S {
   int i = 0;
   int j = 0;
-  S(int i) : i(i) {}
-  S(int i, int j) : i(i), j(j) {}
+  S(int i_value) : i(i_value) {}
+  S(int i_value, int j_value) : i(i_value), j(j_value) {}
 };
 
 TEST_CASE("Issue 107", "[issues.107]") {

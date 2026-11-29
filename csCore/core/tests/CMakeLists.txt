@@ -1,5 +1,8 @@
 project(coreTest LANGUAGES CXX)
 
+# the tests: standard checks; the library code is checked strictly by its installed headers check
+set(CSCMAKE_DEFAULT_COMPILE_PROFILES cscmake_checks_standard)
+
 include(CTest)
 
 # the OpenMP helpers, without OpenMP (serial) and with it (cs_target_use_openmp: nothing with Apple Clang)

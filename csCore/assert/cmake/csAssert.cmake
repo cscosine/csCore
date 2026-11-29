@@ -180,5 +180,5 @@ function(cs_assert_generate_project project_name target_namespace)
   target_include_directories(${target} INTERFACE $<BUILD_INTERFACE:${generated_folder}>)
   cs_install_target(${target} COMPONENT ${target} DEFAULT)
   # compile each single header in standalone, ensures includes are self contained
-  cs_target_check_installed_headers(${target} COMPILE_PROFILES cscmake_strict_warnings)
+  cs_target_check_installed_headers(${target})
 endfunction()

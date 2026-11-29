@@ -1,5 +1,8 @@
 project(mathTest LANGUAGES CXX)
 
+# the tests: standard checks; the library code is checked strictly by its installed headers check
+set(CSCMAKE_DEFAULT_COMPILE_PROFILES cscmake_checks_standard)
+
 cs_add_executable(mathTest)
 
 include(CTest)
@@ -13,8 +16,8 @@ cs_target_link_libraries(mathTest PRIVATE csCore::math csCore::testUtils Catch2:
 # add to tests
 catch_discover_tests(mathTest DISCOVERY_MODE "PRE_TEST")
 
-# every function in float32_t and float64_t under strict warnings (compiled, not run)
+# every function in float32_t and float64_t under strict checks (compiled, not run)
 cs_add_library(mathInstantiationCheck OBJECT)
 cs_target_sources(mathInstantiationCheck PRIVATE InstantiationCheck.cpp)
 cs_target_link_libraries(mathInstantiationCheck PRIVATE csCore::core csCore::math)
-cs_target_use_compile_profiles(mathInstantiationCheck cscmake_strict_warnings)
+cs_target_use_compile_profiles(mathInstantiationCheck cscmake_checks_strict)

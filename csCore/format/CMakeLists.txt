@@ -31,4 +31,4 @@ cs_target_link_libraries(format INTERFACE csCore::csCore fmt::fmt)
 cs_install_target(format COMPONENT format)
 
 # compile each single header in standalone, ensures includes are self contained
-cs_target_check_installed_headers(format COMPILE_PROFILES cscmake_strict_warnings)
+cs_target_check_installed_headers(format)

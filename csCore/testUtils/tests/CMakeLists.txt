@@ -1,5 +1,8 @@
 project(testUtilsTest LANGUAGES CXX)
 
+# the tests: standard checks; the library code is checked strictly by its installed headers check
+set(CSCMAKE_DEFAULT_COMPILE_PROFILES cscmake_checks_standard)
+
 include(CTest)
 
 cs_add_executable(testUtilsTest)

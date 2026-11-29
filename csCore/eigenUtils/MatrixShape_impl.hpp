@@ -12,14 +12,14 @@ bool checkSizeEqual(Eigen::EigenBase<Derived> const &matrix, Eigen::Index rows, 
 
 template <class DerivedA, class DerivedB>
 bool isSameSizeStaticOrDynamic(Eigen::EigenBase<DerivedA> const &matrixA, Eigen::EigenBase<DerivedB> const &matrixB) {
-  EIGEN_STATIC_ASSERT_SAME_MATRIX_SIZE(DerivedA, DerivedB);
+  static_assert(EIGEN_PREDICATE_SAME_MATRIX_SIZE(DerivedA, DerivedB), "matrices of different sizes");
   return checkSizeEqual(matrixA, matrixB.rows(), matrixB.cols());
 }
 
 template <Eigen::Index rows, Eigen::Index cols, class DerivedA>
 bool isSameSizeStaticOrDynamic(Eigen::EigenBase<DerivedA> const &matrixA) {
   using MB = Eigen::Matrix<int, rows, cols>;
-  EIGEN_STATIC_ASSERT_SAME_MATRIX_SIZE(DerivedA, MB);
+  static_assert(EIGEN_PREDICATE_SAME_MATRIX_SIZE(DerivedA, MB), "matrix of a different size");
   return checkSizeEqual(matrixA, rows, cols);
 }
 

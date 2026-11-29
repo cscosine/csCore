@@ -10,6 +10,6 @@ cs_target_link_libraries(core INTERFACE csCore::csCore)
 cs_install_target(core COMPONENT core)
 
 # compile each single header in standalone, ensures includes are self contained
-cs_target_check_installed_headers(core COMPILE_PROFILES cscmake_strict_warnings)
+cs_target_check_installed_headers(core)
 
 add_subdirectory(tests)

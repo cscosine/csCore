@@ -13,6 +13,8 @@ include(csCMake)
 cs_initialize_project(
   NAMESPACE csCore
   CXX_STANDARD 17
+  # strict checks (every warning an error); the tests lower them (the tests/ folders)
+  DEFAULT_COMPILE_PROFILES cscmake_checks_strict
   # the default configurations supported by this project
   DEFAULT_CONFIG Debug Release
   DEFAULT_CONFIG_MAPPED RelWithDebInfo
