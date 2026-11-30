@@ -70,8 +70,21 @@ function(_cs_assert_set_standard_defaults project_name)
   endforeach()
 endfunction()
 
-# A cache option per assertion level, initialised from the defaults: per configuration (<option>_CONFIG_<config>) with
-# a multi-config generator, of CMAKE_BUILD_TYPE otherwise.
+# Set out_var to the default (ON / OFF) of a level for config: its own, else the one of its nearest base with a default
+# (cs_get_configuration_bases of csCMake: Coverage and Sanitize take Paranoid's); empty when none.
+function(_cs_assert_config_default base_name config out_var)
+  cs_get_configuration_bases(${config} bases)
+  foreach(candidate ${config} ${bases})
+    if(DEFINED ${base_name}_CONFIG_${candidate}_DEFAULT)
+      set(${out_var} "${${base_name}_CONFIG_${candidate}_DEFAULT}" PARENT_SCOPE)
+      return()
+    endif()
+  endforeach()
+  set(${out_var} "" PARENT_SCOPE)
+endfunction()
+
+# A cache option per assertion level, initialised from the defaults (of the configuration, else of its nearest base):
+# per configuration (<option>_CONFIG_<config>) with a multi-config generator, of CMAKE_BUILD_TYPE otherwise.
 function(_cs_assert_create_options upper_project)
   _cs_assert_levels(levels)
   get_property(multi_config GLOBAL PROPERTY GENERATOR_IS_MULTI_CONFIG)
@@ -80,23 +93,24 @@ function(_cs_assert_create_options upper_project)
     _cs_assert_define_name(${upper_project} ASSERT ${level} base_name)
     if(multi_config)
       foreach(config ${CMAKE_CONFIGURATION_TYPES})
-        set(default_name "${base_name}_CONFIG_${config}_DEFAULT")
-        if(NOT DEFINED ${default_name})
+        _cs_assert_config_default(${base_name} ${config} default_value)
+        if(default_value STREQUAL "")
           message(
             FATAL_ERROR
-            "no default value for configuration ${config}: ${default_name} does not exist; call "
-            "cs_assert_set_default_on_for_config for ${config} before cs_assert_generate_project"
+            "no default value for configuration ${config} (nor its bases): call cs_assert_set_default_on_for_config "
+            "for ${config} before cs_assert_generate_project"
           )
         endif()
         option(
           ${option_name}_CONFIG_${config}
           "enable definition of ${option_name} for config ${config}"
-          ${${default_name}}
+          ${default_value}
         )
       endforeach()
     else()
+      _cs_assert_config_default(${base_name} "${CMAKE_BUILD_TYPE}" configured)
       set(default_value OFF)
-      if(${base_name}_CONFIG_${CMAKE_BUILD_TYPE}_DEFAULT)
+      if(configured)
         set(default_value ON)
       endif()
       option(${option_name} "enable definition of ${option_name}" ${default_value})

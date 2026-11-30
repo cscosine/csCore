@@ -4,7 +4,7 @@ project(csCore LANGUAGES CXX)
 list(APPEND CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/assert/cmake/")
 include(csAssert)
 
-# set defaults for Paranoid additional configuration
+# every level in Paranoid (and in Coverage and Sanitize, based on it)
 cs_assert_set_default_on_for_config(${PROJECT_NAME} ASSERT RELEASE Paranoid ON)
 cs_assert_set_default_on_for_config(${PROJECT_NAME} ASSERT RELWITHDEBINFO Paranoid ON)
 cs_assert_set_default_on_for_config(${PROJECT_NAME} ASSERT DEBUG Paranoid ON)

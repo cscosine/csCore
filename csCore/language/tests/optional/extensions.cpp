@@ -469,6 +469,6 @@ TEST_CASE("Monadic operations", "[monadic]") {
 
   SECTION("Issue #2") {
     csCore::language::optional<foo> f = foo{};
-    auto x = f.and_then(overloaded{});
+    [[maybe_unused]] auto x = f.and_then(overloaded{});
   }
 };

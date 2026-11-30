@@ -2,6 +2,16 @@
 
 The changes of each csCore release that matter to the code using it. csCore is released with csfoundation.
 
+## v0.2.0 (unreleased)
+
+- **Changed, needs csCMake 1.3.0: the configurations `Paranoid`, `Coverage` and `Sanitize` of csCMake.** `Paranoid` is
+  csCMake's (no longer a custom configuration of csCore): its packages link the Paranoid builds of their dependencies.
+  `Coverage` and `Sanitize` are new (never released: the quality checks). What to change in a project using csCore:
+  move to csCMake 1.3.0 (see its CHANGELOG).
+- **Changed: `cs_assert_set_default_on_for_config`** defaults of a configuration without its own are those of its
+  nearest base (csCMake's `cs_get_configuration_bases`): `Coverage` and `Sanitize` have every assertion level, as
+  `Paranoid`.
+
 ## v0.1.2 (2026-11-30)
 
 - **Changed: built with csCMake 1.2.0's strict checks** (`cscmake_checks_strict`: every warning an error), the tests
