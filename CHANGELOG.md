@@ -2,7 +2,7 @@
 
 The changes of each csCore release that matter to the code using it. csCore is released with csfoundation.
 
-## v0.1.2 (unreleased)
+## v0.1.2 (2026-11-30)
 
 - **Changed: built with csCMake 1.2.0's strict checks** (`cscmake_checks_strict`: every warning an error), the tests
   with the standard ones. The size checks of `isSameSizeStaticOrDynamic` are plain `static_assert`s (Clang's
