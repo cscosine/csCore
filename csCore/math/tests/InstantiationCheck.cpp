@@ -1,9 +1,8 @@
 // every function of math in float32_t and float64_t, compiled under strict warnings (not run)
-#include <csCore/core/BasicTypes.hpp>
+#include <csCore/core/BasicTypes.hpp> // IWYU pragma: keep (float32_t, float64_t of the instantiations)
 #include <csCore/math/Angles.hpp>
 
-namespace csCore {
-namespace math {
+namespace csCore::math {
 
 template <class S> S instantiate(S a, S b) {
   return degToRad(a) + radToDeg(b) + wrapToPi(a) + angleDistance(a, b) + pi_v<S>;
@@ -16,5 +15,4 @@ template float64_t instantiate<float64_t>(float64_t, float64_t);
 template <class S> S instantiatePi() { return pi_v<S>; }
 template long double instantiatePi<long double>();
 
-} // namespace math
-} // namespace csCore
+} // namespace csCore::math

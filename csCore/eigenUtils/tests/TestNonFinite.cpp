@@ -13,18 +13,18 @@ namespace {
 /// rotation (or an isometry) only when it is read once
 template <class S> class IdentityReadOnce {
 public:
-  IdentityReadOnce(Eigen::Index size, int &reads) : size_{size}, reads_{&reads} {}
+  IdentityReadOnce(Eigen::Index size, int &reads) : m_size{size}, m_reads{&reads} {}
   S operator()(Eigen::Index row, Eigen::Index col) const {
-    ++*reads_;
-    if (*reads_ > size_ * size_) {
+    ++*m_reads;
+    if (*m_reads > m_size * m_size) {
       return S(2);
     }
     return row == col ? S(1) : S(0);
   }
 
 private:
-  Eigen::Index size_;
-  int *reads_;
+  Eigen::Index m_size;
+  int *m_reads;
 };
 
 } // namespace

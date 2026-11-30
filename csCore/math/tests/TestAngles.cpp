@@ -11,68 +11,68 @@ namespace math {
 TEMPLATE_TEST_CASE("Angles Conversion", "[math]", float32_t, float64_t) {
   using S = TestType;
   // absolute for radians, relative for degrees (an absolute 10 eps is below one ulp of 450)
-  S const PRECISION = std::numeric_limits<S>::epsilon() * 10.0;
+  S const precision = std::numeric_limits<S>::epsilon() * 10.0;
 
-  REQUIRE_THAT(degToRad<S>(-450), Catch::Matchers::WithinAbs(-5.0 * pi_v<double> / 2.0, PRECISION));
-  REQUIRE_THAT(degToRad<S>(-360), Catch::Matchers::WithinAbs(-2.0 * pi_v<double>, PRECISION));
-  REQUIRE_THAT(degToRad<S>(-270), Catch::Matchers::WithinAbs(-3.0 * pi_v<double> / 2.0, PRECISION));
-  REQUIRE_THAT(degToRad<S>(-180), Catch::Matchers::WithinAbs(-pi_v<double>, PRECISION));
-  REQUIRE_THAT(degToRad<S>(-90), Catch::Matchers::WithinAbs(-pi_v<double> / 2.0, PRECISION));
-  REQUIRE_THAT(degToRad<S>(0), Catch::Matchers::WithinAbs(0, PRECISION));
-  REQUIRE_THAT(degToRad<S>(90), Catch::Matchers::WithinAbs(pi_v<double> / 2.0, PRECISION));
-  REQUIRE_THAT(degToRad<S>(180), Catch::Matchers::WithinAbs(pi_v<double>, PRECISION));
-  REQUIRE_THAT(degToRad<S>(270), Catch::Matchers::WithinAbs(3.0 * pi_v<double> / 2.0, PRECISION));
-  REQUIRE_THAT(degToRad<S>(360), Catch::Matchers::WithinAbs(2.0 * pi_v<double>, PRECISION));
-  REQUIRE_THAT(degToRad<S>(450), Catch::Matchers::WithinAbs(5.0 * pi_v<double> / 2.0, PRECISION));
+  REQUIRE_THAT(degToRad<S>(-450), Catch::Matchers::WithinAbs(-5.0 * pi_v<double> / 2.0, precision));
+  REQUIRE_THAT(degToRad<S>(-360), Catch::Matchers::WithinAbs(-2.0 * pi_v<double>, precision));
+  REQUIRE_THAT(degToRad<S>(-270), Catch::Matchers::WithinAbs(-3.0 * pi_v<double> / 2.0, precision));
+  REQUIRE_THAT(degToRad<S>(-180), Catch::Matchers::WithinAbs(-pi_v<double>, precision));
+  REQUIRE_THAT(degToRad<S>(-90), Catch::Matchers::WithinAbs(-pi_v<double> / 2.0, precision));
+  REQUIRE_THAT(degToRad<S>(0), Catch::Matchers::WithinAbs(0, precision));
+  REQUIRE_THAT(degToRad<S>(90), Catch::Matchers::WithinAbs(pi_v<double> / 2.0, precision));
+  REQUIRE_THAT(degToRad<S>(180), Catch::Matchers::WithinAbs(pi_v<double>, precision));
+  REQUIRE_THAT(degToRad<S>(270), Catch::Matchers::WithinAbs(3.0 * pi_v<double> / 2.0, precision));
+  REQUIRE_THAT(degToRad<S>(360), Catch::Matchers::WithinAbs(2.0 * pi_v<double>, precision));
+  REQUIRE_THAT(degToRad<S>(450), Catch::Matchers::WithinAbs(5.0 * pi_v<double> / 2.0, precision));
 
   REQUIRE_THAT(radToDeg<S>(-5.0 * pi_v<double> / 2.0),
-               Catch::Matchers::WithinRel(-450.0, static_cast<double>(PRECISION)));
-  REQUIRE_THAT(radToDeg<S>(-2.0 * pi_v<double>), Catch::Matchers::WithinRel(-360.0, static_cast<double>(PRECISION)));
+               Catch::Matchers::WithinRel(-450.0, static_cast<double>(precision)));
+  REQUIRE_THAT(radToDeg<S>(-2.0 * pi_v<double>), Catch::Matchers::WithinRel(-360.0, static_cast<double>(precision)));
   REQUIRE_THAT(radToDeg<S>(-3.0 * pi_v<double> / 2.0),
-               Catch::Matchers::WithinRel(-270.0, static_cast<double>(PRECISION)));
-  REQUIRE_THAT(radToDeg<S>(-pi_v<double>), Catch::Matchers::WithinRel(-180.0, static_cast<double>(PRECISION)));
-  REQUIRE_THAT(radToDeg<S>(-pi_v<double> / 2.0), Catch::Matchers::WithinRel(-90.0, static_cast<double>(PRECISION)));
-  REQUIRE_THAT(radToDeg<S>(0), Catch::Matchers::WithinRel(0.0, static_cast<double>(PRECISION)));
-  REQUIRE_THAT(radToDeg<S>(pi_v<double> / 2.0), Catch::Matchers::WithinRel(90.0, static_cast<double>(PRECISION)));
-  REQUIRE_THAT(radToDeg<S>(pi_v<double>), Catch::Matchers::WithinRel(180.0, static_cast<double>(PRECISION)));
+               Catch::Matchers::WithinRel(-270.0, static_cast<double>(precision)));
+  REQUIRE_THAT(radToDeg<S>(-pi_v<double>), Catch::Matchers::WithinRel(-180.0, static_cast<double>(precision)));
+  REQUIRE_THAT(radToDeg<S>(-pi_v<double> / 2.0), Catch::Matchers::WithinRel(-90.0, static_cast<double>(precision)));
+  REQUIRE_THAT(radToDeg<S>(0), Catch::Matchers::WithinRel(0.0, static_cast<double>(precision)));
+  REQUIRE_THAT(radToDeg<S>(pi_v<double> / 2.0), Catch::Matchers::WithinRel(90.0, static_cast<double>(precision)));
+  REQUIRE_THAT(radToDeg<S>(pi_v<double>), Catch::Matchers::WithinRel(180.0, static_cast<double>(precision)));
   REQUIRE_THAT(radToDeg<S>(3.0 * pi_v<double> / 2.0),
-               Catch::Matchers::WithinRel(270.0, static_cast<double>(PRECISION)));
-  REQUIRE_THAT(radToDeg<S>(2.0 * pi_v<double>), Catch::Matchers::WithinRel(360.0, static_cast<double>(PRECISION)));
+               Catch::Matchers::WithinRel(270.0, static_cast<double>(precision)));
+  REQUIRE_THAT(radToDeg<S>(2.0 * pi_v<double>), Catch::Matchers::WithinRel(360.0, static_cast<double>(precision)));
   REQUIRE_THAT(radToDeg<S>(5.0 * pi_v<double> / 2.0),
-               Catch::Matchers::WithinRel(450.0, static_cast<double>(PRECISION)));
+               Catch::Matchers::WithinRel(450.0, static_cast<double>(precision)));
 
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(90)), Catch::Matchers::WithinAbs(degToRad<S>(90), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(179)), Catch::Matchers::WithinAbs(degToRad<S>(179), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(181)), Catch::Matchers::WithinAbs(degToRad<S>(-179), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(270)), Catch::Matchers::WithinAbs(degToRad<S>(-90), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(359)), Catch::Matchers::WithinAbs(degToRad<S>(-1), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(539)), Catch::Matchers::WithinAbs(degToRad<S>(179), PRECISION));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(90)), Catch::Matchers::WithinAbs(degToRad<S>(90), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(179)), Catch::Matchers::WithinAbs(degToRad<S>(179), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(181)), Catch::Matchers::WithinAbs(degToRad<S>(-179), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(270)), Catch::Matchers::WithinAbs(degToRad<S>(-90), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(359)), Catch::Matchers::WithinAbs(degToRad<S>(-1), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(539)), Catch::Matchers::WithinAbs(degToRad<S>(179), precision));
 
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-90)), Catch::Matchers::WithinAbs(degToRad<S>(-90), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-179)), Catch::Matchers::WithinAbs(degToRad<S>(-179), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-181)), Catch::Matchers::WithinAbs(degToRad<S>(179), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-270)), Catch::Matchers::WithinAbs(degToRad<S>(90), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-359)), Catch::Matchers::WithinAbs(degToRad<S>(1), PRECISION));
-  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-539)), Catch::Matchers::WithinAbs(degToRad<S>(-179), PRECISION));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-90)), Catch::Matchers::WithinAbs(degToRad<S>(-90), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-179)), Catch::Matchers::WithinAbs(degToRad<S>(-179), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-181)), Catch::Matchers::WithinAbs(degToRad<S>(179), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-270)), Catch::Matchers::WithinAbs(degToRad<S>(90), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-359)), Catch::Matchers::WithinAbs(degToRad<S>(1), precision));
+  REQUIRE_THAT(wrapToPi<S>(degToRad<S>(-539)), Catch::Matchers::WithinAbs(degToRad<S>(-179), precision));
 
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(0), degToRad<S>(30)),
-               Catch::Matchers::WithinAbs(degToRad<S>(30), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(30), precision));
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(0), degToRad<S>(-30)),
-               Catch::Matchers::WithinAbs(degToRad<S>(-30), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(-30), precision));
 
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(30), degToRad<S>(30)),
-               Catch::Matchers::WithinAbs(degToRad<S>(0), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(0), precision));
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(30), degToRad<S>(-30)),
-               Catch::Matchers::WithinAbs(degToRad<S>(-60), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(-60), precision));
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(30), degToRad<S>(60)),
-               Catch::Matchers::WithinAbs(degToRad<S>(30), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(30), precision));
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(60), degToRad<S>(30)),
-               Catch::Matchers::WithinAbs(degToRad<S>(-30), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(-30), precision));
 
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(30), degToRad<S>(360 + 30)),
-               Catch::Matchers::WithinAbs(degToRad<S>(0), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(0), precision));
   REQUIRE_THAT(angleDistance<S>(degToRad<S>(30 + 720), degToRad<S>(360 + 60)),
-               Catch::Matchers::WithinAbs(degToRad<S>(30), PRECISION));
+               Catch::Matchers::WithinAbs(degToRad<S>(30), precision));
 }
 
 TEMPLATE_TEST_CASE("Angles Conversion Safe Math", "[math]", float32_t, float64_t) {

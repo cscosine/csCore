@@ -1,0 +1,12 @@
+# No clang-tidy check in this folder: it holds copied upstream code (the test suite of NamedType,
+# adapted to csCore::namedType), kept as close to upstream as possible: not changed to follow the cscosine C++ rules.
+#
+# Two places turn the checks off here, for two readers:
+#
+# * csCMake's `tidy` target (local and CI): the level of the targets of this folder, cscmake_checks_none
+#   (CSCMAKE_DEFAULT_COMPILE_PROFILES in CMakeLists.txt). tidy does not analyse their sources at all, so this file is
+#   not used there.
+# * clang-tidy run by hand and clangd in the editor (VS Code): they know nothing of levels, they read the nearest
+#   .clang-tidy; without this file they would use the one at the root of the repository and show its findings in every
+#   file of this folder. "-*" removes every check.
+Checks: '-*'

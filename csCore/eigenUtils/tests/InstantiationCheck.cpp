@@ -1,12 +1,11 @@
 // every function of eigenUtils in float32_t and float64_t, compiled under strict warnings (not run): the installed
 // headers check compiles the headers but instantiates no template
-#include <csCore/core/BasicTypes.hpp>
+#include <csCore/core/BasicTypes.hpp> // IWYU pragma: keep (float32_t, float64_t of the instantiations)
 #include <csCore/eigenUtils/IsometryMatrix_impl.hpp>
 #include <csCore/eigenUtils/MatrixShape_impl.hpp>
 #include <csCore/eigenUtils/RotationMatrix_impl.hpp>
 
-namespace csCore {
-namespace eigenUtils {
+namespace csCore::eigenUtils {
 
 template <class S> bool instantiate() {
   Eigen::Matrix<S, 2, 2> const r2{Eigen::Matrix<S, 2, 2>::Identity()};
@@ -22,5 +21,4 @@ template <class S> bool instantiate() {
 template bool instantiate<float32_t>();
 template bool instantiate<float64_t>();
 
-} // namespace eigenUtils
-} // namespace csCore
+} // namespace csCore::eigenUtils
