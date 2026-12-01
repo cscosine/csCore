@@ -4,6 +4,11 @@
 
 namespace csCore {
 namespace language {
-using namespace ::tl;
-}
+using ::tl::bad_expected_access;
+using ::tl::expected;
+using ::tl::make_unexpected;
+using ::tl::unexpect;
+using ::tl::unexpect_t;
+using ::tl::unexpected;
+} // namespace language
 } // namespace csCore

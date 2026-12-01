@@ -12,17 +12,17 @@ namespace csCore::testUtils::_private {
 /// is left by an exception (Catch2's FAIL throws)
 class FailureHandlerGuard {
 public:
-  explicit FailureHandlerGuard(::libassert::handler_ptr const handler) : saved_{::libassert::get_failure_handler()} {
+  explicit FailureHandlerGuard(::libassert::handler_ptr const handler) : m_saved{::libassert::get_failure_handler()} {
     ::libassert::set_failure_handler(handler);
   }
-  ~FailureHandlerGuard() { ::libassert::set_failure_handler(saved_); }
+  ~FailureHandlerGuard() { ::libassert::set_failure_handler(m_saved); }
   FailureHandlerGuard(FailureHandlerGuard const &) = delete;
   FailureHandlerGuard &operator=(FailureHandlerGuard const &) = delete;
   FailureHandlerGuard(FailureHandlerGuard &&) = delete;
   FailureHandlerGuard &operator=(FailureHandlerGuard &&) = delete;
 
 private:
-  ::libassert::handler_ptr saved_;
+  ::libassert::handler_ptr m_saved;
 };
 
 } // namespace csCore::testUtils::_private

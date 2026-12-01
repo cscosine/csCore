@@ -9,7 +9,7 @@ namespace math {
 
 /// @brief pi rounded to the nearest T (as C++20 std::numbers::pi_v), for every floating-point T (float32_t, float64_t,
 /// long double): the literal has more digits than any of them
-template <class T, class = std::enable_if_t<std::is_floating_point<T>::value>>
+template <class T, class = std::enable_if_t<std::is_floating_point_v<T>>>
 inline constexpr T pi_v = static_cast<T>(3.141592653589793238462643383279502884L);
 
 /// @return in degrees to radians: in * (pi / 180), one rounding of the product (within 0.6 eps)

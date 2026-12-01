@@ -11,6 +11,12 @@ The changes of each csCore release that matter to the code using it. csCore is r
 - **Changed: `cs_assert_set_default_on_for_config`** defaults of a configuration without its own are those of its
   nearest base (csCMake's `cs_get_configuration_bases`): `Coverage` and `Sanitize` have every assertion level, as
   `Paranoid`.
+- **Changed, breaking: `csCore::language`** names the public API of tl-expected and tl-optional only (`expected`,
+  `unexpected`, `make_unexpected`, `unexpect`, `unexpect_t`, `bad_expected_access`; `optional`, `nullopt`,
+  `nullopt_t`, `make_optional`, `bad_optional_access`), not every name of `::tl` (a `using namespace`). What to change
+  in a project using csCore: another `::tl` name through `csCore::language` → `::tl::` directly.
+- The headers follow csCMake 1.3.0's `strict` clang-tidy checks (the `_v` / `_t` type traits); the
+  private member of the test utilities `REQUIRE_NO_ASSERT` renamed. No change in the API.
 
 ## v0.1.2 (2026-11-30)
 
