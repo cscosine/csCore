@@ -1,5 +1,5 @@
-# No clang-tidy check in this folder: it holds copied upstream code (the test suites of tl-optional
-# and tl-expected, adapted to csCore::language), kept as close to upstream as possible: not changed to follow the
+# No clang-tidy check in this folder: it holds copied upstream code (the test suite of tl-expected,
+# adapted to csCore::language), kept as close to upstream as possible: not changed to follow the
 # cscosine C++ rules.
 #
 # Two places turn the checks off here, for two readers:

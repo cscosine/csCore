@@ -2,6 +2,13 @@
 
 The changes of each csCore release that matter to the code using it. csCore is released with csfoundation.
 
+## Unreleased (0.3.0)
+
+- **Changed, breaking: `csCore::language::optional` is `std::optional`** (with `nullopt`, `nullopt_t`, `make_optional`,
+  `bad_optional_access`), no longer tl-optional's: csCore does not need tl-optional. What to change in a project using
+  csCore: `optional<T&>` → a pointer; `map`, `and_then`, `or_else` and the others tl adds → an `if` on the value.
+- **Changed, needs csCMake 1.4.0**: the preset layout `src-short`, csCMake beside csCore in `<workspace>/src/csCMake`.
+
 ## v0.2.0 (2026-12-01)
 
 - **Changed, needs csCMake 1.3.0: the configurations `Paranoid`, `Coverage` and `Sanitize` of csCMake.** `Paranoid` is
